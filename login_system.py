@@ -5,9 +5,12 @@ FILE = "login_system.json"
 
 def main():
     while True:
-        print("1. Register\n2. Login\n3. Exit\n")
-        choice = int(input("Enter your choice: "))
-
+        print("\n1. Register\n2. Login\n3. Exit\n")
+        choice = input("Enter your choice: ").strip()
+        if not choice.isdigit():
+            print("Invalid input")
+            continue
+        choice = int(choice)
         match choice:
             case 1:
                 register()
@@ -33,33 +36,36 @@ def load():
     
 
 def register():
-    username = input("Enter username: ")
+    username = input("Enter username: ").strip()
+    if not username:
+        print("Username cannot be empty")
+        return
     data = load()
-    if data:
-        if data["username"] == username:
-            print("Username taken")
-            return
+    if any(item["username"] == username for item in data):
+        print("Username taken")
+        return
     password = input("Enter password: ").encode('utf-8')
     salt = bcrypt.gensalt()
     hashed_password = bcrypt.hashpw(password, salt).decode('utf-8')
 
-    data.append({"username":username, "password":hashed_password})
+    data.append({"username": username, "password": hashed_password})
     save(data)
 
 def login():
-    username = input("Enter username: ")
-    password = input("Enter password: ")
-
+    attempts = 3
     data = load()
-    for item in data:
-        if item["username"] != username:
-            print("Invalid username")
+    while attempts > 0:
+        username = input("\nEnter username: ").strip()
+        password = input("Enter password: ").encode('utf-8')
+
+        user = next((u for u in data if u["username"] == username), None)
+        if user and bcrypt.checkpw(password, user["password"].encode('utf-8')):
+            print("\nLogin successful\n")
             return
-        else:
-            password = password.encode('utf-8')
-            if not bcrypt.checkpw(password, item["password"].encode('utf-8')):
-                print("Invalid password")
-                return
-    
-    print("\nLogin successfully\n")
+        attempts -= 1
+        print("\nInvalid details")
+        print(f"{attempts} login attempt(s) remaining\n")
+
+    print("Too many failed attempts.")
+
 main()

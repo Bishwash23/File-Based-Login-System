@@ -2,5 +2,13 @@
     {
         "username": "bishwash",
         "password": "$2b$12$3pA0IDTc6VZkIZDa0/7n1eeT5oZu2PMEGJ74rnlV9AjmruXs2J0eS"
+    },
+    {
+        "username": "test 1",
+        "password": "$2b$12$7aui1iuNrxR1UI2Oc4XQb.NYAlzYzwj/PZnxWjxYQ40T27LdTdLMm"
+    },
+    {
+        "username": "test 2",
+        "password": "$2b$12$/m5jzsPVJcjipSX5GD7FQuLAlA7FzXvldEbbIU/iXfNFT5qslUAEe"
     }
 ]
