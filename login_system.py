@@ -46,4 +46,20 @@ def register():
     data.append({"username":username, "password":hashed_password})
     save(data)
 
+def login():
+    username = input("Enter username: ")
+    password = input("Enter password: ")
+
+    data = load()
+    for item in data:
+        if item["username"] != username:
+            print("Invalid username")
+            return
+        else:
+            password = password.encode('utf-8')
+            if not bcrypt.checkpw(password, item["password"].encode('utf-8')):
+                print("Invalid password")
+                return
+    
+    print("\nLogin successfully\n")
 main()
